@@ -1,21 +1,29 @@
 import React from 'react';
 import { Image, ScrollView, Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 
-const Menu = ({ categories, selected, onSelect }) => (
+const Menu = ({ categories = [], selected, onSelect }) => (
   <View style={styles.wrapper}>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false} contentContainerStyle={styles.row}>
-      {categories.map((category) => (
-        <TouchableOpacity
-          key={category.idCategory}
-          style={[styles.button, selected === category.strCategory && styles.buttonActive]}
-          onPress={() => onSelect(category.strCategory)}
-        >
-          <Image source={{ uri: category.strCategoryThumb }} style={styles.icon} />
-          <Text style={[styles.label, selected === category.strCategory && styles.labelActive]}>
-            {category.strCategory}
-          </Text>
-        </TouchableOpacity>
-      ))}
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.row}
+    >
+      {categories.map((category) => {
+        const isActive = selected === category.strCategory;
+        return (
+          <TouchableOpacity
+            key={category.idCategory}
+            style={[styles.button, isActive && styles.buttonActive]}
+            onPress={() => onSelect(category.strCategory)}
+          >
+            <Image source={{ uri: category.strCategoryThumb }} style={styles.icon} />
+            <Text style={[styles.label, isActive && styles.labelActive]}>
+              {category.strCategory}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
     </ScrollView>
   </View>
 );

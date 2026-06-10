@@ -38,7 +38,7 @@ const Content = () => {
       setLoading(true);
       const response = await fetch(`${API_BASE}/categories.php`);
       const json = await response.json();
-      const categoryList = json.categories || [];
+      const categoryList = json?.categories ?? [];
       setCategories(categoryList);
       if (!selectedCategory && categoryList.length) {
         setSelectedCategory(categoryList[0].strCategory);
@@ -95,18 +95,18 @@ const Content = () => {
     if (!meal) return [];
     const list = [];
     for (let i = 1; i <= 20; i += 1) {
-      const ingredient = meal[`strIngredient${i}`];
-      const measure = meal[`strMeasure${i}`];
-      if (ingredient && ingredient.trim()) {
-        list.push(`${ingredient.trim()}${measure ? ` • ${measure.trim()}` : ''}`);
+      const ingredient = meal[`strIngredient${i}`]?.trim();
+      const measure = meal[`strMeasure${i}`]?.trim();
+      if (ingredient) {
+        list.push(`${ingredient}${measure ? ` • ${measure}` : ''}`);
       }
     }
     return list;
   };
 
   const getSteps = (meal) => {
-    if (!meal || !meal.strInstructions) return [];
-    const raw = meal.strInstructions.trim();
+    const raw = meal?.strInstructions?.trim() ?? '';
+    if (!raw) return [];
     const lines = raw.split(/\r?\n/).filter((line) => line.trim());
     if (lines.length > 1) {
       return lines;
@@ -129,10 +129,10 @@ const Content = () => {
     Linking.openURL(url).catch(() => setError('Unable to open video.'));
   };
 
-  const renderMeal = ({ item }) => (
-    <Pressable style={styles.mealCard} onPress={() => handleMealPress(item)}>
-      <Image source={{ uri: item.strMealThumb }} style={styles.mealImage} />
-      <Text style={styles.mealLabel}>{item.strMeal}</Text>
+  const renderMeal = ({ item: meal }) => (
+    <Pressable style={styles.mealCard} onPress={() => handleMealPress(meal)}>
+      <Image source={{ uri: meal.strMealThumb }} style={styles.mealImage} />
+      <Text style={styles.mealLabel}>{meal.strMeal}</Text>
     </Pressable>
   );
 
